@@ -1,9 +1,12 @@
 # Website
 
-My personal website. The frontend is now a static [Astro](https://astro.build) + [Svelte](https://svelte.dev)
-site with Tailwind/shadcn-svelte available for new work, deployed to GitHub Pages. The original Flask
-implementation is intentionally preserved at the repository root for the code samples referenced on my YouTube
-channel.
+My personal website: a static [Astro](https://astro.build) + [Svelte](https://svelte.dev) site with
+Tailwind/shadcn-svelte available for new work, deployed to GitHub Pages.
+
+> [!IMPORTANT]
+> **This repo has one app: the Astro site in `src/`.** `.github/workflows/deploy-pages.yml` runs
+> `pnpm build` → `astro build` → publishes `dist/`. Every page is `src/pages/<route>.astro` — the homepage
+> is `src/pages/index.astro`. See [AGENTS.md](AGENTS.md) for conventions.
 
 ## Stack
 
@@ -75,15 +78,15 @@ The workflow uses these repository variables (all optional):
 
 `public/CNAME` contains `elijahlopez.ca`. Remove it if you deploy without that custom domain.
 
-## Original Flask app (preserved)
+## History: the old Flask app
 
-The old full-stack implementation is still in `app.py`, `blueprints/`, `modules/`, `templates/`, and
-`static/`. It can be run with:
+The site used to be a Flask app (`app.py`, `templates/`, `blueprints/`, `modules/`, `requirements.txt`,
+`Dockerfile`, `Procfile`, `gunicorn.conf.py`). It stopped serving the public site when the site moved to
+Astro, and its server-side features (PDF tools, QR codes, album art, RBHS, WLU pool schedule) now live on
+`lenerva.com/api`. It was **deleted**; its final state is kept as the git tag [`flask-final`][flask-final]
+for reference by old code samples.
 
-```sh
-pip install -r requirements.txt --upgrade
-# create a .env file before running
-flask --debug --env-file .env run
-```
+[flask-final]: https://github.com/elibroftw/website/tree/flask-final
 
-Nothing was deleted so links to old Python code samples remain valid.
+Do not reintroduce Jinja templates or `render_template()` into this repo — there is no templating layer.
+`static/` was kept because Astro also uses it (it is copied to `public/static/` before every dev/build).

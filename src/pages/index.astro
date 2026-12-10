@@ -2,30 +2,53 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '$lib/paths';
 
-const cards = [
+// Live homepage (previously the Flask-era `home.html`, now removed - see git tag `flask-final`).
+
+const showcase = [
   {
-    href: 'https://www.youtube.com/playlist?list=PLmWYh0f8jKSjt9VC5sq2T3mFETasG2p2L',
-    image: withBase('/static/images/tauri_react_playlist_thumbnail.webp'),
-    alt: 'Tauri and React desktop app youtube playlist thumbnail',
-    text: 'Tauri & ReactJS - Modern Desktop App Tutorial',
+    href: withBase('/music-caster/'),
+    external: false,
+    image: withBase('/static/images/music_caster_preview.webp'),
+    alt: 'Music Caster desktop music player screenshot',
+    kicker: 'open-source',
+    title: 'Music Caster',
+    desc: 'A modern desktop music player that casts local files, system audio, and URLs to Chromecast and Google Home devices.',
   },
   {
-    href: 'https://github.com/elibroftw/music-caster',
-    image: withBase('/static/images/music_caster_preview.webp'),
-    alt: 'Music Caster app screenshot',
-    text: 'Music Caster: Desktop Music Player',
+    href: 'https://lenerva.com',
+    external: true,
+    image: withBase('/static/images/lenerva_preview.webp'),
+    alt: 'LeNerva logo',
+    kicker: 'Canadian Corp.',
+    title: 'LeNerva',
+    desc: 'Software with function and aesthetics in mind: privacy-focused tools and a JavaScript-free store that accepts Monero.',
+  },
+  {
+    href: 'https://www.youtube.com/@elibroftw',
+    external: true,
+    image: withBase('/static/images/youtube_preview.webp'),
+    alt: 'Elijah Lopez YouTube channel banner reading Content made to last',
+    kicker: 'Videos',
+    title: 'YouTube',
+    desc: "Tutorials & devlogs on the software I build, and commentary on topics I'm passionate about. Content made to last.",
+  },
+  {
+    href: 'https://twitter.com/elibroftw',
+    external: true,
+    image: withBase('/static/images/twitter_preview.webp'),
+    alt: 'Elijah Lopez with the Toronto skyline at night',
+    kicker: 'Personality',
+    title: 'Twitter (X)',
+    desc: 'The personality behind the projects: hot takes, progress updates, and life in between.',
   },
   {
     href: 'https://github.com/elibroftw/matte-black-theme#matte-black-type-themes-for-chromium-and-firefox',
+    external: true,
     image: withBase('/static/images/matte-black-theme-preview.webp'),
-    alt: 'matte black browser theme preview',
-    text: 'Matte Black Browser Themes',
-  },
-  {
-    href: 'https://blog.elijahlopez.ca/posts/fixed-seats-proportional-representation/',
-    image: 'https://cdn.britannica.com/68/7068-050-54679E29/Flag-Canada.jpg',
-    alt: 'flag of Canada',
-    text: 'Fixed Seat Proportional Representation: Electoral reform without the pitfalls of MMPR and STV',
+    alt: 'Matte Black browser themes preview',
+    kicker: 'Browser Themes',
+    title: 'Matte Black',
+    desc: 'Variety of modern dark themes for Chromium and Firefox.',
   },
 ];
 ---
@@ -33,13 +56,22 @@ const cards = [
 <BaseLayout title="Home">
   <h1 id="box-title"><a href={withBase('/software/')}><span>E L L</span></a></h1>
   <p>Ambitious ... without the time</p>
-  <div class="featuresGrid">
-    {cards.map((card) => (
-      <a href={card.href} class="feat-link">
-        <div class="polaroid">
-          <img class="preview" src={card.image} alt={card.alt} />
+  <h2 class="showcase-heading">What I'm proud of</h2>
+  <p class="showcase-subtitle">A few things I've built and put out into the world.</p>
+  <div class="featuresGrid showcase-grid">
+    {showcase.map((card) => (
+      <a
+        href={card.href}
+        class="feat-link"
+        target={card.external ? '_blank' : undefined}
+        rel={card.external ? 'noopener' : undefined}
+      >
+        <div class="polaroid showcase-card">
+          <img class="preview" src={card.image} alt={card.alt} loading="lazy" />
           <div class="container">
-            <p>{card.text}</p>
+            <span class="card-kicker">{card.kicker}</span>
+            <p class="card-title">{card.title}</p>
+            <p class="card-desc">{card.desc}</p>
           </div>
         </div>
       </a>
