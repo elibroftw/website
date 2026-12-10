@@ -89,7 +89,9 @@ try:
     if head_rev is None:
         head_rev = os.environ["HEROKU_SLUG_COMMIT"]
 except KeyError:
-    head_rev = "dev"
+    # In development, change the version on each restart so browsers don't
+    # keep serving stale CSS/JS from cache.
+    head_rev = str(int(time.time()))
 
 
 @app.context_processor
@@ -559,6 +561,8 @@ if __name__ == "__main__" or app.debug:
     print("development")
     # guaranteed to be running locally
     assert os.path.exists(".env")
+    # never cache static assets during local development
+    app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
     # TODO: subprocess the react app?
 
     # DEV configuration

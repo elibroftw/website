@@ -3,37 +3,62 @@
 {% block main_content %}
     <h1 id="box-title"><a href="/software/"><span>E L L</span></a></h1>
     <p>{{ welcome_msg }}</p>
-    <div class="featuresGrid">
-        <a href="https://www.youtube.com/playlist?list=PLmWYh0f8jKSjt9VC5sq2T3mFETasG2p2L" class="feat-link">
-            <div class="polaroid">
-                <img class="preview" src="/static/images/tauri_react_playlist_thumbnail.webp"
-                    alt="Tauri and React desktop app youtube playlist thumbnail">
+    <h2 class="showcase-heading">What I'm proud of</h2>
+    <p class="showcase-subtitle">A few things I've built and put out into the world.</p>
+    <div class="featuresGrid showcase-grid">
+        <a href="/music-caster/" class="feat-link">
+            <div class="polaroid showcase-card">
+                <img class="preview" src="/static/images/music_caster_preview.webp" loading="lazy"
+                    alt="Music Caster desktop music player screenshot">
                 <div class="container">
-                    <p>Tauri & ReactJS - Modern Desktop App Tutorial</p>
+                    <span class="card-kicker">open-source</span>
+                    <p class="card-title">Music Caster</p>
+                    <p class="card-desc">A modern desktop music player that casts local files, system audio, and URLs to Chromecast and Google Home devices.</p>
                 </div>
             </div>
         </a>
-        <a href="https://github.com/elibroftw/music-caster" class="feat-link">
-            <div class="polaroid">
-                <img class="preview" src="/static/images/music_caster_preview.webp" alt="Music Caster app screenshot">
+        <a href="https://lenerva.com" class="feat-link" target="_blank" rel="noopener">
+            <div class="polaroid showcase-card">
+                <img class="preview" src="/static/images/lenerva_preview.webp" loading="lazy"
+                    alt="LeNerva logo">
                 <div class="container">
-                    <p>Music Caster: Desktop Music Player</p>
+                    <span class="card-kicker">Canadian Corp.</span>
+                    <p class="card-title">LeNerva</p>
+                    <p class="card-desc">Software with function and aesthetics in mind: privacy-focused tools and a JavaScript-free store that accepts Monero.</p>
                 </div>
             </div>
         </a>
-        <a href="https://github.com/elibroftw/matte-black-theme#matte-black-type-themes-for-chromium-and-firefox" class="feat-link">
-            <div class="polaroid">
-                <img class="preview" src="/static/images/matte-black-theme-preview.webp" alt="matte black browser theme preview">
+        <a href="https://www.youtube.com/@elibroftw" class="feat-link" target="_blank" rel="noopener">
+            <div class="polaroid showcase-card">
+                <img class="preview" src="/static/images/youtube_preview.webp" loading="lazy"
+                    alt="Elijah Lopez YouTube channel banner reading Content made to last">
                 <div class="container">
-                    <p>Matte Black Browser Themes</p>
+                    <span class="card-kicker">Videos</span>
+                    <p class="card-title">YouTube</p>
+                    <p class="card-desc">Tutorials & devlogs on the software I build, and commentary on topics I'm passionate about. Content made to last.</p>
                 </div>
             </div>
         </a>
-        <a href="https://blog.elijahlopez.ca/posts/fixed-seats-proportional-representation/" class="feat-link">
-            <div class="polaroid">
-                <img class="preview" src="https://cdn.britannica.com/68/7068-050-54679E29/Flag-Canada.jpg" alt="flag of Canada">
+        <a href="https://twitter.com/elibroftw" class="feat-link" target="_blank" rel="noopener">
+            <div class="polaroid showcase-card">
+                <img class="preview" src="/static/images/twitter_preview.webp" loading="lazy"
+                    alt="Elijah Lopez with the Toronto skyline at night">
                 <div class="container">
-                    <p>Fixed Seat Proportional Representation: Electoral reform without the pitfalls of MMPR and STV</p>
+                    <span class="card-kicker">Personality</span>
+                    <p class="card-title">Twitter (X)</p>
+                    <p class="card-desc">The personality behind the projects: hot takes, progress updates, and life in between.</p>
+                </div>
+            </div>
+        </a>
+        <a href="https://github.com/elibroftw/matte-black-theme#matte-black-type-themes-for-chromium-and-firefox"
+            class="feat-link" target="_blank" rel="noopener">
+            <div class="polaroid showcase-card">
+                <img class="preview" src="/static/images/matte-black-theme-preview.webp" loading="lazy"
+                    alt="Matte Black browser themes preview">
+                <div class="container">
+                    <span class="card-kicker">Browser Themes</span>
+                    <p class="card-title">Matte Black</p>
+                    <p class="card-desc">Variety of modern dark themes for Chromium and Firefox.</p>
                 </div>
             </div>
         </a>
