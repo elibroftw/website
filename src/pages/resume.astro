@@ -2,6 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '$lib/paths';
 
+// Served from `static/`, which is copied to `public/static/` by `pnpm sync:static`.
+const resumePdf = withBase(`/static/${encodeURIComponent('Elijah Lopez - Resume.pdf')}`);
+
 const experience = [
   {
     role: 'Software Engineer',
@@ -145,6 +148,41 @@ const experience = [
       text-align: left;
     }
 
+    .resume-pdf {
+      margin: 1em 0 1.5em;
+    }
+
+    .resume-pdf-header {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5em;
+    }
+
+    .resume-pdf-actions {
+      display: flex;
+      gap: 1em;
+      flex-wrap: wrap;
+    }
+
+    .resume-pdf iframe {
+      width: 100%;
+      height: 85vh;
+      min-height: 500px;
+      margin-top: 0.5em;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      background-color: #fff;
+    }
+
+    .resume-pdf-fallback {
+      margin-top: 0.5em;
+      font-size: 0.9em;
+      opacity: 0.8;
+    }
+
     @media screen and (max-width: 1366px) {
       .skills {
         display: grid;
@@ -170,6 +208,26 @@ const experience = [
       <p style="text-align: right;">2025 MAR 04</p>
     </div>
     <p>S-tier debugger. Highly ambitious.</p>
+
+    <section class="resume-pdf">
+      <div class="resume-pdf-header">
+        <h2>Resume</h2>
+        <div class="resume-pdf-actions">
+          <a class="link" href={resumePdf} target="_blank" rel="noopener noreferrer">
+            View in new tab
+          </a>
+          <a class="link" href={resumePdf} download>Download PDF</a>
+        </div>
+      </div>
+      <iframe src={resumePdf} title="Elijah Lopez — Resume (PDF)" loading="lazy"></iframe>
+      <p class="resume-pdf-fallback">
+        Can't see the PDF?
+        <a class="link" href={resumePdf} target="_blank" rel="noopener noreferrer">
+          Open the resume in a new tab
+        </a>
+        .
+      </p>
+    </section>
     <div class="links">
       <p><a class="link" href="mailto:elijahllopezz@gmail.com">elijahllopezz@gmail.com</a></p>
       <p><a class="link" href="https://github.com/elibroftw">github.com/elibroftw</a></p>
