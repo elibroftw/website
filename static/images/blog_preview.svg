@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Elijah Lopez blog">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07131d"/>
+      <stop offset="0.55" stop-color="#0b2233"/>
+      <stop offset="1" stop-color="#0a3a52"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="18%" r="65%">
+      <stop offset="0" stop-color="#00bfff" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#00bfff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+
+  <!-- Writing / notebook mark -->
+  <g transform="translate(150 214)">
+    <rect x="0" y="0" width="236" height="292" rx="26" fill="#0d2a3d" stroke="#00bfff" stroke-opacity="0.55" stroke-width="4"/>
+    <rect x="34" y="48" width="168" height="16" rx="8" fill="#00bfff"/>
+    <rect x="34" y="92" width="128" height="12" rx="6" fill="#ffffff" fill-opacity="0.72"/>
+    <rect x="34" y="126" width="152" height="12" rx="6" fill="#ffffff" fill-opacity="0.45"/>
+    <rect x="34" y="160" width="112" height="12" rx="6" fill="#ffffff" fill-opacity="0.45"/>
+    <rect x="34" y="194" width="140" height="12" rx="6" fill="#ffffff" fill-opacity="0.45"/>
+    <rect x="34" y="228" width="84" height="12" rx="6" fill="#ffffff" fill-opacity="0.3"/>
+    <path d="M196 208 L262 142 L292 172 L226 238 L188 250 Z" fill="#00bfff"/>
+    <path d="M250 154 L280 184" stroke="#07131d" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g transform="translate(490 268)" font-family="Arial, Helvetica, sans-serif">
+    <text x="0" y="0" font-size="30" font-weight="700" letter-spacing="8" fill="#00bfff">ELIJAH LOPEZ</text>
+    <text x="0" y="128" font-size="132" font-weight="700" letter-spacing="-2" fill="#ffffff">Blog</text>
+    <rect x="0" y="164" width="84" height="6" rx="3" fill="#00bfff"/>
+    <text x="0" y="226" font-size="30" fill="#ffffff" fill-opacity="0.62">Notes on software, tools &amp; what I'm building</text>
+  </g>
+</svg>

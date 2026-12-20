@@ -793,9 +793,113 @@ input:checked+.slider:before {
     margin: 0;
 }
 
+/* Home page social links (logo-only cards) */
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1em;
+    max-width: 620px;
+    margin: 1.75em auto 0;
+}
+
+.social-card {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    flex: 1 1 250px;
+    padding: 1.1em 1.25em;
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: .9em;
+    text-align: left;
+    transition: background-color 150ms, border-color 150ms, transform 150ms, box-shadow 150ms;
+}
+
+.social-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, .1);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .35);
+}
+
+.social-youtube:hover {
+    border-color: #ff0033;
+}
+
+.social-x:hover {
+    border-color: #fff;
+}
+
+.social-logo {
+    display: grid;
+    place-items: center;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: .65em;
+    background: rgba(0, 0, 0, .45);
+}
+
+.social-youtube .social-logo {
+    color: #ff0033;
+}
+
+.social-x .social-logo {
+    color: #fff;
+}
+
+.social-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.social-name {
+    font-family: Manrope;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .01em;
+}
+
+.social-handle {
+    font-size: 11px;
+    letter-spacing: .04em;
+    color: rgba(255, 255, 255, .5);
+    margin-top: .15em;
+}
+
+.social-desc {
+    font-size: 12px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, .65);
+    margin-top: .45em;
+}
+
+.social-arrow {
+    font-size: 18px;
+    color: rgba(255, 255, 255, .45);
+    transition: transform 150ms, color 150ms;
+}
+
+.social-card:hover .social-arrow {
+    transform: translateX(3px);
+    color: #fff;
+}
+
 @media screen and (max-width: 690px) {
     .showcase-grid {
         gap: 0;
+    }
+
+    .social-links {
+        gap: .75em;
+    }
+
+    .social-card {
+        flex-basis: 100%;
     }
 
     .showcase-grid .feat-link {

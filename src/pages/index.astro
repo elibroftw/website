@@ -6,15 +6,6 @@ import { withBase } from '$lib/paths';
 
 const showcase = [
   {
-    href: withBase('/music-caster/'),
-    external: false,
-    image: withBase('/static/images/music_caster_preview.webp'),
-    alt: 'Music Caster desktop music player screenshot',
-    kicker: 'open-source',
-    title: 'Music Caster',
-    desc: 'A modern desktop music player that casts local files, system audio, and URLs to Chromecast and Google Home devices.',
-  },
-  {
     href: 'https://lenerva.com',
     external: true,
     image: withBase('/static/images/lenerva_preview.webp'),
@@ -24,22 +15,22 @@ const showcase = [
     desc: 'Software with function and aesthetics in mind: privacy-focused tools and a JavaScript-free store that accepts Monero.',
   },
   {
-    href: 'https://www.youtube.com/@elibroftw',
-    external: true,
-    image: withBase('/static/images/youtube_preview.webp'),
-    alt: 'Elijah Lopez YouTube channel banner reading Content made to last',
-    kicker: 'Videos',
-    title: 'YouTube',
-    desc: "Tutorials & devlogs on the software I build, and commentary on topics I'm passionate about. Content made to last.",
+    href: withBase('/blog/'),
+    external: false,
+    image: withBase('/static/images/blog_preview.svg'),
+    alt: 'Elijah Lopez blog',
+    kicker: 'Writing',
+    title: 'Blog',
+    desc: 'Notes on software, tools, and the things I am building — long-form posts and devlogs.',
   },
   {
-    href: 'https://twitter.com/elibroftw',
-    external: true,
-    image: withBase('/static/images/twitter_preview.webp'),
-    alt: 'Elijah Lopez with the Toronto skyline at night',
-    kicker: 'Personality',
-    title: 'Twitter (X)',
-    desc: 'The personality behind the projects: hot takes, progress updates, and life in between.',
+    href: withBase('/music-caster/'),
+    external: false,
+    image: withBase('/static/images/music_caster_preview.webp'),
+    alt: 'Music Caster desktop music player screenshot',
+    kicker: 'open-source',
+    title: 'Music Caster',
+    desc: 'A modern desktop music player that casts local files, system audio, and URLs to Chromecast and Google Home devices.',
   },
   {
     href: 'https://github.com/elibroftw/matte-black-theme#matte-black-type-themes-for-chromium-and-firefox',
@@ -49,6 +40,23 @@ const showcase = [
     kicker: 'Browser Themes',
     title: 'Matte Black',
     desc: 'Variety of modern dark themes for Chromium and Firefox.',
+  },
+];
+
+const socials = [
+  {
+    href: 'https://www.youtube.com/@elibroftw',
+    name: 'YouTube',
+    handle: '@elibroftw',
+    desc: 'Tutorials, devlogs, and commentary. Content made to last.',
+    icon: 'youtube',
+  },
+  {
+    href: 'https://twitter.com/elibroftw',
+    name: 'Twitter (X)',
+    handle: '@elibroftw',
+    desc: 'Hot takes, progress updates, and life in between.',
+    icon: 'x',
   },
 ];
 ---
@@ -74,6 +82,37 @@ const showcase = [
             <p class="card-desc">{card.desc}</p>
           </div>
         </div>
+      </a>
+    ))}
+  </div>
+
+  <h2 class="showcase-heading">Elsewhere</h2>
+  <p class="showcase-subtitle">Follow along on social.</p>
+  <div class="social-links">
+    {socials.map((social) => (
+      <a
+        href={social.href}
+        class={`social-card social-${social.icon}`}
+        target="_blank"
+        rel="noopener"
+      >
+        <span class="social-logo" aria-hidden="true">
+          {social.icon === 'youtube' ? (
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+              <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1.2 2h6.4l4.4 5.8L18.9 2zm-1.1 18.1h1.7L7.5 3.8H5.7l12.1 16.3z" />
+            </svg>
+          )}
+        </span>
+        <span class="social-info">
+          <span class="social-name">{social.name}</span>
+          <span class="social-handle">{social.handle}</span>
+          <span class="social-desc">{social.desc}</span>
+        </span>
+        <span class="social-arrow" aria-hidden="true">→</span>
       </a>
     ))}
   </div>
