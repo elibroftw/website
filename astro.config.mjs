@@ -26,5 +26,6 @@ export default defineConfig({
     '/programs/': 'https://repl.it/@elilopez/formulas',
     '/shift/': 'https://elijahlopez.itch.io/shift',
     '/metadata-setter/': 'https://github.com/elibroftw/music-caster/',
+    '/blog/': 'https://blog.elijahlopez.ca/',
   },
 });

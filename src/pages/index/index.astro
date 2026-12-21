@@ -7,7 +7,7 @@ const pages = [
   ['Resume', '/resume/'],
   ['Software', '/software/'],
   ['Resources', '/resources/'],
-  ['Blog', '/blog/'],
+  ['Blog', 'https://blog.elijahlopez.ca/featured'],
   ['Social', '/social/'],
   ['About', '/about/'],
   ['Search Album Art', '/search-album-art/'],
@@ -37,5 +37,7 @@ const pages = [
   </style>
   <h1>Index</h1>
   <p>All the pages on my website</p>
-  {pages.map(([label, href]) => <a class="link" href={withBase(href)}>{label}</a>)}
+  {pages.map(([label, href]) => (
+    <a class="link" href={href.startsWith('http') ? href : withBase(href)}>{label}</a>
+  ))}
 </BaseLayout>
