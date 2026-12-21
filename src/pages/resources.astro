@@ -9,7 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             padding-bottom: 0.5%;
             display: block;
         }
-    
+
         .link:hover {
             font-size: 1.5em;
         }
@@ -65,132 +65,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p>Read relevant awesome lists</p>
     <a href="https://thecopenhagenbook.com/" class="link">The Copenhagen Book</a>
     <a href="https://git-scm.com/downloads" class="link">Git: Version Control System (Code History)</a>
-    <h2 id="git-advanced-tips">Git Cheat Codes</h2>
-    <ul class="list">
-        <li>
-            Signing git commits with ssh keys.
-            <ul style="list-style: upper-roman;">
-                <li>
-                    Assuming you already have an ssh key
-                </li>
-                <li>
-                    <code>git config --global gpg.format ssh</code>
-                </li>
-                <li>
-                    <code>git config --global user.signingkey C:\Users\maste\.ssh\id_ed25519.pub</code>
-                </li>
-            </ul>
-        </li>
-        <li>
-            fix CRLF on Windows
-            <ul style="list-style: upper-roman;">
-                <li>
-                    Use LF line endings in your IDE (if you use Windows)
-                </li>
-                <li>
-                    Set autocrlf to input (check-out as is, check-in as is)
-                    <code>git config --global core.autocrlf input</code>
-                </li>
-                <li>
-                    If you have already checked out some repositories, ensure you have no unchanged changes and run:
-                    <code>git rm --cached -r . && git reset --hard</code>
-                </li>
-            </ul>
-        </li>
-        <li>
-            <a href="https://blog.nilbus.com/take-the-pain-out-of-git-conflict-resolution-use-diff3/" class="link">diff3</a>
-        </li>
-        <li>
-            Although you can use git apply for patch files, you can also simply paste the diff after running
-            <br><code>git apply -</code>
-        </li>
-        <li>
-            To print only the current branch name
-            <br><code>git rev-parse --abbrev-ref HEAD</code>
-        </li>
-        <li>
-            To reorder and squash commits
-            <ul style="list-style: upper-roman;">
-                <li>
-                    Ensure you do not have the default branch checked out
-                </li>
-                <li>
-                    <code>git rebase --interactive $UNTOUCHED_COMMIT</code>
-                    <br>if you want to rebase the last n commits (2 in my case), you can run <code>git rebase -i HEAD^^</code> where the number of ^ corresponds to n
-                </li>
-                <li>
-                    In the editor that opens up, use squash to merge a commit with its predecessor
-                </li>
-                <li>
-                    <code>git push --force</code>
-                </li>
-            </ul>
-        </li>
-        <li>
-            If you are on a non-collaborating branch, and want to group your changes (committed and working)
-            differently,
-            <ul>
-                <li>
-                    First pick a commit you don't want to touch
-                </li>
-                <li>
-                    <code>git reset $UNTOUCHED_COMMIT</code>
-                    <br>If you are resetting to the local HEAD of the branch you are merging from, you can use this instead
-                    <br><code>git reset $(git log main --format=%H | head -1)</code>
-                </li>
-                <li>
-                    Commit your changes as desired
-                </li>
-                <li>
-                    <code>git push --force</code>
-                </li>
-            </ul>
-        </li>
-        <li>
-            If you want to sync with a remote branch that had its history rewritten (e.g. coworker force pushed) and you
-            have commits on local but not on the remote (i.e. git rebase --hard will not work). --hard gets rid of your
-            local commits.
-            <br><code>git reset --hard "@&#123;u&#125;"</code>
-        </li>
-        <li>
-            Shows <i>reference logs</i> of commits that were updated to the repository
-            <br><code>git reflog --before=2024-10-23T21:41:24.107351Z</code>
-        </li>
-        <li>
-            <a class="link" href="https://alchemists.io/articles/git_trailers">Git Trailers (reading)</a>
-        </li>
-        <li>
-            Make a shell file executable once it has been staged or committed
-            <br><code>git update-index --chmod=+x foo.sh</code>
-        </li>
-        <li>
-            Updating the date of an commit amendment (<code>commit --amend</code>).
-            <ul>
-                <li>Linux
-                    <br><code>git commit --amend --date "$(date -R)"</code>
-                </li>
-                <li>Windows & MacOS
-                    <br><code>git commit --amend --date "$(date)"</code>
-                </li>
-            </ul>
-        </li>
-        <li>
-            See remote info, including the default branch
-            <br><code>git remote show origin</code>
-        </li>
-        <li>
-            Changing the remote origin (useful for when you clone before you fork)
-            <br><code>git remote remove origin ; git remote add origin https://github.com/elibroftw/RSSHub</code>
-        </li>
-        <li>
-            Reset a file to a commit SHA
-            <br><code>git checkout $COMMIT_SHA -- path/to/file</code>
-        </li>
-        <li>
-            Revert the last 3 commits in a single commit (avoids reverting manually in reverse)
-            <br><code>git revert --no-commit HEAD~3..</code>
-        </li>
-    </ul>
+    <h2 id="git-advanced-tips"><a href="https://blog.elijahlopez.ca/posts/software-engineering-handbook/chapter-3/#advanced-git-tips" class="link">Git Advanced Tips</a></h2>
     <a href="https://desktop.github.com/" class="link">GitHub Desktop: GUI for git</a>
     <p>I recommend learning to do everything within an IDE like VSCode</p>
     <h2>Full Stack / CRUD Developer</h2>
