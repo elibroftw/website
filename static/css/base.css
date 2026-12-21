@@ -809,6 +809,7 @@ input:checked+.slider:before {
     gap: 1em;
     flex: 1 1 250px;
     padding: 1.1em 1.25em;
+    font-family: Montserrat, sans-serif;
     text-decoration: none;
     color: #fff;
     background: rgba(255, 255, 255, .06);
@@ -858,13 +859,14 @@ input:checked+.slider:before {
 }
 
 .social-name {
-    font-family: Manrope;
+    font-family: Manrope, sans-serif;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: .01em;
 }
 
 .social-handle {
+    font-family: Manrope, sans-serif;
     font-size: 11px;
     letter-spacing: .04em;
     color: rgba(255, 255, 255, .5);
@@ -872,13 +874,15 @@ input:checked+.slider:before {
 }
 
 .social-desc {
+    font-family: Montserrat, sans-serif;
     font-size: 12px;
-    line-height: 1.4;
+    line-height: 1.45;
     color: rgba(255, 255, 255, .65);
     margin-top: .45em;
 }
 
 .social-arrow {
+    font-family: Manrope, sans-serif;
     font-size: 18px;
     color: rgba(255, 255, 255, .45);
     transition: transform 150ms, color 150ms;
